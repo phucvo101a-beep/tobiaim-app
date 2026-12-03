@@ -11,7 +11,7 @@ Dành riêng cho ứng dụng iOS **3105 x TOBIAIM**
 - **Khắc phục**: Chúng tôi đã cập nhật app: chỉ có các mã Master Test Key (`TOBIAIM-*-TEST-*`) mới được phép offline. Mọi Key bản quyền thương mại khác bắt buộc phải kết nối thành công và xác thực qua Server mới được duyệt.
 
 ### ❓ Vấn đề 2: Vì sao Key nhập trên app rồi mà trên Server Hosting vẫn báo "Chưa dùng"?
-- **Nguyên nhân chính**: App gửi request đến Server nhưng bị lỗi `404 Not Found` (Ví dụ app đang gọi đến `https://20-10.store/api_v2.php` nhưng trên hosting file này chưa có ở đường dẫn đó hoặc tên miền chưa trỏ đúng thư mục).
+- **Nguyên nhân chính**: App gửi request đến Server nhưng bị lỗi `404 Not Found` (Ví dụ app đang gọi đến `https://tobivn.chickenkiller.com/api_v2.php` nhưng trên hosting file này chưa có ở đường dẫn đó hoặc tên miền chưa trỏ đúng thư mục).
 - Vì request bị 404 nên **mã Key chưa bao giờ chạm tới được mã nguồn PHP trên hosting** -> Server không nhận được request nên không thể lưu trạng thái `is_used = true` -> Trên Admin hosting vẫn hiển thị "Chưa dùng"!
 - **Nguyên nhân phụ (Phân quyền Hosting)**: Nếu hosting đã nhận được request nhưng thư mục `data/` chưa được cấp quyền ghi (`chmod 777` hoặc `chmod 755`), file `keys.json` sẽ không lưu được dữ liệu mới.
 
@@ -72,7 +72,7 @@ Hệ thống hiện đã hỗ trợ đầy đủ quản lý đa thiết bị:
 ### Bước 4: Kiểm tra và Nhập Link Server trên App iOS
 1. Mở ứng dụng iOS. Ở màn hình nhập Key, nhấn nút **"Máy chủ"** góc trên.
 2. Nhập chính xác đường dẫn đến endpoint API:
-   - Ví dụ: `https://20-10.store/api_v2.php?action=v3` hoặc `https://20-10.store/api/v3`.
+   - Ví dụ: `https://tobivn.chickenkiller.com/api_v2.php?action=v3` hoặc `https://tobivn.chickenkiller.com/api/v3`.
 3. Bấm **"KIỂM TRA KẾT NỐI (PING)"**:
    - Nếu hiện: `✅ Máy chủ hoạt động tốt (HTTP 200 OK)` -> Bấm **"LƯU ĐỊA CHỈ SERVER"**.
    - Nếu hiện `404 Not Found` -> Kiểm tra lại thư mục đã upload trên hosting.

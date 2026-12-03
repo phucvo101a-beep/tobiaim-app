@@ -55,7 +55,7 @@ jobs:
           EPUB="${SEC_SERVER_ED25519_PUB:-$(openssl rand -hex 32)}"
           PEPP="${SEC_PEPPER:-$(openssl rand -hex 32)}"
           BMASTER="${SEC_BUNDLE_MASTER_KEY:-$(openssl rand -hex 32)}"
-          API_HOST="${SEC_API_HOST:-20-10.store}"
+          API_HOST="${SEC_API_HOST:-tobivn.chickenkiller.com}"
           API_PATH="${SEC_API_PATH:-/api/v3}"
           NON_STRICT=""
           if [ -z "$SEC_SERVER_X25519_PUB" ]; then NON_STRICT="--non-strict"; fi
