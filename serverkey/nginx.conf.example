@@ -1,4 +1,4 @@
-# Nginx Hardening Snippet for PHUCVN Server Key
+# Nginx Hardening Snippet for TOBIAIM Server Key
 # Include inside `server { ... }` block.
 
 location = /api/v3 {

@@ -223,15 +223,15 @@ private struct StudioTabBar: View {
                             .lineLimit(1)
                             .minimumScaleFactor(0.8)
                     }
-                    .compatForegroundStyle(isSelected ? Color.white : Color.white.opacity(0.42))
+                    .compatForegroundStyle(isSelected ? Color.white : Color.white.opacity(0.45))
                     .frame(maxWidth: .infinity)
                     .frame(height: 50)
                     .compatOverlay(alignment: .top) {
                         if isSelected {
                             Capsule()
-                                .fill(Color.white.opacity(0.92))
+                                .fill(AppTheme.accent.opacity(0.95))
                                 .frame(width: 18, height: 2)
-                                .shadow(color: Color.white.opacity(0.55), radius: 4, y: 1)
+                                .shadow(color: AppTheme.silverGlow.opacity(0.75), radius: 5, y: 1)
                                 .padding(.top, 2)
                                 .matchedGeometryEffect(id: "DOCK_TOP_BAR", in: selectionNamespace)
                         }
@@ -239,14 +239,14 @@ private struct StudioTabBar: View {
                     .compatBackground {
                         if isSelected {
                             Capsule()
-                                .fill(Color.white.opacity(0.10))
+                                .fill(AppTheme.accent.opacity(0.20))
                                 .compatOverlay {
                                     Capsule()
                                         .strokeBorder(
                                             LinearGradient(
                                                 stops: [
-                                                    .init(color: Color.white.opacity(0.22), location: 0),
-                                                    .init(color: Color.white.opacity(0.03), location: 1)
+                                                    .init(color: AppTheme.accentSoft.opacity(0.32), location: 0),
+                                                    .init(color: AppTheme.accentDeep.opacity(0.06), location: 1)
                                                 ],
                                                 startPoint: .top,
                                                 endPoint: .bottom

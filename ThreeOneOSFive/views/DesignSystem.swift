@@ -3,38 +3,38 @@ import SwiftUI
 import UIKit
 #endif
 
-/// Shared visual language for the PHUCVN IPA DEV "Obsidian Dev Pro" interface.
+/// Shared visual language for the TOBIAIM "Crimson Obsidian" interface.
 /// Presentation-only tokens and components live here; file, patch and device services are untouched.
 enum AppBrand {
-    static let name = "PHUCVN IPA DEV"
+    static let name = "TOBIAIM"
     static let artworkAsset = "BrandArtwork"
 }
 
 enum DevUIStyle {
-    /// 4-tier dark surface elevation hierarchy
-    static let canvas = Color(red: 5.0 / 255.0, green: 5.0 / 255.0, blue: 7.0 / 255.0)             // #050507
-    static let cardBase = Color(red: 13.0 / 255.0, green: 14.0 / 255.0, blue: 18.0 / 255.0)        // #0D0E12
-    static let cardElevated = Color(red: 20.0 / 255.0, green: 22.0 / 255.0, blue: 28.0 / 255.0)    // #14161C
-    static let recessedSlot = Color(red: 7.0 / 255.0, green: 8.0 / 255.0, blue: 10.0 / 255.0)      // #07080A
-    static let dockTint = Color(red: 11.0 / 255.0, green: 12.0 / 255.0, blue: 16.0 / 255.0)        // #0B0C10
+    /// 4-tier dark surface elevation hierarchy tailored to the crimson obsidian artwork
+    static let canvas = Color(red: 5.0 / 255.0, green: 2.0 / 255.0, blue: 3.0 / 255.0)             // #050203
+    static let cardBase = Color(red: 18.0 / 255.0, green: 6.0 / 255.0, blue: 8.0 / 255.0)          // #120608
+    static let cardElevated = Color(red: 28.0 / 255.0, green: 9.0 / 255.0, blue: 12.0 / 255.0)     // #1C090C
+    static let recessedSlot = Color(red: 10.0 / 255.0, green: 3.0 / 255.0, blue: 4.0 / 255.0)      // #0A0304
+    static let dockTint = Color(red: 15.0 / 255.0, green: 4.0 / 255.0, blue: 6.0 / 255.0)          // #0F0406
 }
 
 enum AppTheme {
-    // Preserved Obsidian / Ice-Silver / Emerald-Amber-Crimson semantic palette
-    static let accent = Color(red: 0.78, green: 0.82, blue: 0.87)
-    static let accentSoft = Color(red: 0.64, green: 0.69, blue: 0.75)
-    static let accentDeep = Color(red: 0.46, green: 0.51, blue: 0.58)
+    // Tobi Sharingan Crimson / Obsidian / Scarlet semantic palette
+    static let accent = Color(red: 0.92, green: 0.11, blue: 0.14)
+    static let accentSoft = Color(red: 0.98, green: 0.34, blue: 0.36)
+    static let accentDeep = Color(red: 0.55, green: 0.05, blue: 0.07)
     static let pageBackground = DevUIStyle.canvas
     static let consoleBackground = DevUIStyle.cardBase
     static let elevatedBackground = DevUIStyle.cardElevated
     static let recessedBackground = DevUIStyle.recessedSlot
-    static let subduedText = Color(red: 0.63, green: 0.67, blue: 0.73)
-    static let hairline = Color.white.opacity(0.08)
-    static let silverGlow = Color(red: 0.90, green: 0.93, blue: 0.96)
-    static let info = Color(red: 0.71, green: 0.77, blue: 0.85)
+    static let subduedText = Color(red: 0.78, green: 0.65, blue: 0.67)
+    static let hairline = Color(red: 0.96, green: 0.16, blue: 0.20).opacity(0.18)
+    static let silverGlow = Color(red: 0.98, green: 0.08, blue: 0.12)
+    static let info = Color(red: 0.96, green: 0.44, blue: 0.38)
     static let success = Color(red: 0.36, green: 0.84, blue: 0.62)
     static let warning = Color(red: 0.98, green: 0.70, blue: 0.32)
-    static let danger = Color(red: 1.00, green: 0.30, blue: 0.34)
+    static let danger = Color(red: 1.00, green: 0.26, blue: 0.30)
 
     static let pageInset: CGFloat = 16
     static let rowIconSize: CGFloat = 17
@@ -63,9 +63,9 @@ enum DevHaptics {
 /// Top-down Specular Rim Light border (0.75pt) eliminating uniform flat gray strokes.
 struct SpecularRimBorder: View {
     var cornerRadius: CGFloat = AppTheme.contentCardCornerRadius
-    var color: Color = .white
-    var topOpacity: Double = 0.18
-    var midOpacity: Double = 0.05
+    var color: Color = AppTheme.accentSoft
+    var topOpacity: Double = 0.24
+    var midOpacity: Double = 0.08
     var bottomOpacity: Double = 0.02
     var lineWidth: CGFloat = 0.75
 
@@ -304,9 +304,9 @@ struct AppLogo: View {
             .compatOverlay {
                 SpecularRimBorder(
                     cornerRadius: radius,
-                    color: .white,
-                    topOpacity: 0.45,
-                    midOpacity: 0.14,
+                    color: AppTheme.accentSoft,
+                    topOpacity: 0.52,
+                    midOpacity: 0.16,
                     bottomOpacity: 0.05,
                     lineWidth: 0.75
                 )
@@ -315,13 +315,13 @@ struct AppLogo: View {
                 RoundedRectangle(cornerRadius: radius, style: .continuous)
                     .fill(
                         LinearGradient(
-                            colors: [Color.white.opacity(0.10), .clear, Color.black.opacity(0.14)],
+                            colors: [AppTheme.accentSoft.opacity(0.10), .clear, Color.black.opacity(0.18)],
                             startPoint: .topLeading,
                             endPoint: .bottomTrailing
                         )
                     )
             }
-            .shadow(color: AppTheme.silverGlow.opacity(0.22), radius: 14, y: 4)
+            .shadow(color: AppTheme.silverGlow.opacity(0.32), radius: 14, y: 4)
             .shadow(color: .black.opacity(0.45), radius: 8, y: 4)
             .accessibilityHidden(true)
     }
@@ -393,8 +393,8 @@ struct AppPageBackground: View {
             DevUIStyle.canvas
             RadialGradient(
                 colors: [
-                    AppTheme.accentSoft.opacity(0.045),
-                    AppTheme.success.opacity(0.020),
+                    AppTheme.accent.opacity(0.095),
+                    AppTheme.accentDeep.opacity(0.045),
                     .clear
                 ],
                 center: UnitPoint(x: 0.25, y: 0.04),

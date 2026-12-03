@@ -662,7 +662,7 @@ struct SecurityLockoutView: View {
                                     Text("TẢI PHIÊN BẢN MỚI NGAY")
                                 }
                                 .font(.system(size: 14, weight: .heavy, design: .rounded))
-                                .compatForegroundStyle(AppTheme.pageBackground)
+                                .compatForegroundStyle(Color.white)
                                 .frame(maxWidth: .infinity)
                                 .padding(.vertical, 14)
                                 .compatBackground(
@@ -766,7 +766,7 @@ struct KeyGatekeeperView: View {
                         HStack(spacing: 10) {
                             Image(systemName: "key.fill")
                                 .compatForegroundStyle(AppTheme.accent)
-                            TextField("PHUCVN-XXXX-XXXX-XXXX", text: $inputKey)
+                            TextField("TOBIAIM-XXXX-XXXX-XXXX", text: $inputKey)
                                 .compatTextInputAutocapitalization(.characters)
                                 .compatAutocorrectionDisabled(true)
                                 .font(.system(size: 14, weight: .bold, design: .monospaced))
@@ -810,14 +810,14 @@ struct KeyGatekeeperView: View {
                         } label: {
                             HStack(spacing: 8) {
                                 if keyAuth.isVerifying {
-                                    ProgressView().compatProgressTint(AppTheme.pageBackground)
+                                    ProgressView().compatProgressTint(Color.white)
                                 } else {
                                     Image(systemName: "checkmark.shield.fill")
                                 }
                                 Text(keyAuth.isVerifying ? "ĐANG MÃ HÓA & XÁC THỰC..." : "KÍCH HOẠT BẢN QUYỀN")
                             }
                             .font(.system(size: 14, weight: .heavy, design: .rounded))
-                            .compatForegroundStyle(AppTheme.pageBackground)
+                            .compatForegroundStyle(Color.white)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 14)
                             .compatBackground(

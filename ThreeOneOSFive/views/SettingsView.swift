@@ -21,7 +21,7 @@ struct SettingsView: View {
                         SettingsValueRow(
                             symbol: "person.crop.circle.fill",
                             title: "Tác giả / Phát triển",
-                            value: "PHUCVN"
+                            value: "TOBIAIM"
                         )
                     }
 
@@ -291,8 +291,8 @@ struct SettingsView: View {
             ZStack {
                 LinearGradient(
                     colors: [
-                        Color(red: 22.0 / 255.0, green: 24.0 / 255.0, blue: 32.0 / 255.0),
-                        Color(red: 10.0 / 255.0, green: 11.0 / 255.0, blue: 15.0 / 255.0)
+                        DevUIStyle.cardElevated,
+                        DevUIStyle.cardBase
                     ],
                     startPoint: .topLeading,
                     endPoint: .bottomTrailing
@@ -338,7 +338,7 @@ struct SettingsView: View {
                         .compatForegroundStyle(Color.white)
                         .lineLimit(1)
                         .minimumScaleFactor(0.82)
-                    Text("PHUCVN IPA DEV")
+                    Text("TOBIAIM")
                         .font(.system(size: 11, weight: .semibold, design: .rounded))
                         .compatForegroundStyle(AppTheme.accentSoft)
                 }
@@ -416,7 +416,7 @@ struct SettingsView: View {
 
     private var footer: some View {
         VStack(spacing: 6) {
-            Text("3105 × PHUCVN")
+            Text("3105 × TOBIAIM")
                 .font(.system(size: 10, weight: .heavy, design: .rounded))
                 .tracking(1.75)
                 .compatForegroundStyle(AppTheme.accentSoft.opacity(0.8))

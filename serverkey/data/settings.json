@@ -1,6 +1,6 @@
 {
-  "app_name": "PHUCVN",
-  "admin_user": "phucvn_admin",
+  "app_name": "TOBIAIM",
+  "admin_user": "tobiaim_admin",
   "admin_pass_hash": "",
   "allow_register": false,
   "require_key": true,

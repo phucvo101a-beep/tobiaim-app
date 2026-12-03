@@ -652,7 +652,7 @@ struct FileBrowserView: View {
                 }
             }
             .font(.system(size: 12, weight: .bold, design: .rounded))
-            .compatForegroundStyle(AppTheme.pageBackground)
+            .compatForegroundStyle(Color.white)
             .padding(.horizontal, 16)
             .padding(.vertical, 9)
             .compatBackground(AppTheme.accent, in: Capsule())

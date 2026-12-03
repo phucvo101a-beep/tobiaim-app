@@ -146,8 +146,8 @@ struct HomeDashboardView: View {
                     .fill(
                         LinearGradient(
                             colors: [
-                                Color(red: 20.0 / 255.0, green: 22.0 / 255.0, blue: 29.0 / 255.0),
-                                Color(red: 12.0 / 255.0, green: 13.0 / 255.0, blue: 17.0 / 255.0)
+                                DevUIStyle.cardElevated,
+                                DevUIStyle.cardBase
                             ],
                             startPoint: .topLeading,
                             endPoint: .bottomTrailing
@@ -354,7 +354,7 @@ struct HomeDashboardView: View {
             Capsule()
                 .fill(AppTheme.accentSoft.opacity(0.35))
                 .frame(width: 20, height: 1.5)
-            Text("PHUCVN IPA DEV")
+            Text("TOBIAIM")
                 .font(.system(size: 9, weight: .bold, design: .monospaced))
                 .tracking(1.6)
                 .compatForegroundStyle(AppTheme.subduedText.opacity(0.6))

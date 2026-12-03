@@ -246,7 +246,7 @@ struct AppDataBrowserView: View {
 
             VStack(alignment: .leading, spacing: 14) {
                 HStack {
-                    StudioEyebrow(text: "PHUCVN  /  DATA STUDIO")
+                    StudioEyebrow(text: "TOBIAIM  /  DATA STUDIO")
                     Spacer(minLength: 8)
                     AppStatusPill(title: apps.isEmpty ? "READY" : "LIVE", tint: AppTheme.success, usePulseLED: true, isPulseAnimated: isActive)
                 }
@@ -671,7 +671,7 @@ struct AppDataBrowserView: View {
                 withAnimation(interfaceAnimation) { appSearchText = "" }
             }
             .font(.system(size: 11, weight: .bold, design: .rounded))
-            .compatForegroundStyle(AppTheme.pageBackground)
+            .compatForegroundStyle(Color.white)
             .padding(.horizontal, 17)
             .padding(.vertical, 10)
             .compatBackground(
@@ -726,7 +726,7 @@ struct AppDataBrowserView: View {
                 .padding(.horizontal, 25)
             Button(language.text("browser.retry")) { reload() }
                 .font(.system(size: 12, weight: .bold, design: .rounded))
-                .compatForegroundStyle(AppTheme.pageBackground)
+                .compatForegroundStyle(Color.white)
                 .padding(.horizontal, 20)
                 .padding(.vertical, 11)
                 .compatBackground(AppTheme.accent, in: Capsule())

@@ -1,6 +1,6 @@
 <?php
 /**
- * PHUCVN IPA DEV - Admin Control Panel
+ * TOBIAIM - Admin Control Panel
  * Quản lý 5 loại key bản quyền: 1 giờ, 1 ngày, 7 ngày, 30 ngày, vĩnh viễn
  */
 require_once __DIR__ . '/config.php';
@@ -300,7 +300,7 @@ if ($isLoggedIn && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action
         $keys = getKeys();
         $createdKeys = [];
         for ($k = 0; $k < $qty; $k++) {
-            $keyCode = 'PHUCVN-' . $prefix . strtoupper(substr(bin2hex(random_bytes(3)), 0, 4) . '-' . substr(bin2hex(random_bytes(3)), 0, 4));
+            $keyCode = 'TOBIAIM-' . $prefix . strtoupper(substr(bin2hex(random_bytes(3)), 0, 4) . '-' . substr(bin2hex(random_bytes(3)), 0, 4));
             $keys[] = [
                 'key' => $keyCode,
                 'duration' => $duration, // 1h, 1d, 7d, 30d, permanent
@@ -454,8 +454,8 @@ if ($isLoggedIn && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action
 
     // 8. Cập nhật Cài đặt hệ thống
     elseif ($act === 'update_settings') {
-        $settings['app_name'] = trim($_POST['app_name'] ?? 'PHUCVN');
-        $settings['admin_user'] = trim($_POST['admin_user'] ?? 'phucvn_admin');
+        $settings['app_name'] = trim($_POST['app_name'] ?? 'TOBIAIM');
+        $settings['admin_user'] = trim($_POST['admin_user'] ?? 'tobiaim_admin');
         if (!empty($_POST['admin_pass'])) {
             $settings['admin_pass_hash'] = hashUserPassword(trim($_POST['admin_pass']));
         }
@@ -706,18 +706,18 @@ foreach ($allKeys as $k) {
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         :root {
-            --bg-base: #0a0b10;
-            --bg-surface: #12141c;
-            --bg-card: #181b26;
-            --bg-input: #0e1017;
-            --border-color: rgba(147, 51, 234, 0.2);
-            --border-focus: #a855f7;
-            --primary: #9333ea;
-            --accent-cyan: #06b6d4;
+            --bg-base: #050203;
+            --bg-surface: #120608;
+            --bg-card: #1c090c;
+            --bg-input: #0a0304;
+            --border-color: rgba(235, 28, 36, 0.25);
+            --border-focus: #fa262d;
+            --primary: #c81018;
+            --accent-cyan: #fb464c;
             --accent-green: #10b981;
             --accent-red: #ef4444;
             --text-main: #f8fafc;
-            --text-muted: #94a3b8;
+            --text-muted: #c8a8ac;
             --radius-md: 10px;
             --radius-lg: 16px;
         }
@@ -737,9 +737,9 @@ foreach ($allKeys as $k) {
         .stat-val { font-size: 26px; font-weight: 800; color: #fff; margin-top: 4px; }
         .stat-lbl { font-size: 12.5px; color: var(--text-muted); font-weight: 500; }
         .stat-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
-        .icon-purple { background: rgba(147, 51, 234, 0.15); color: #c084fc; }
+        .icon-purple { background: rgba(200, 16, 24, 0.18); color: #fb464c; }
         .icon-green { background: rgba(16, 185, 129, 0.15); color: #34d399; }
-        .icon-cyan { background: rgba(6, 182, 212, 0.15); color: #22d3ee; }
+        .icon-cyan { background: rgba(250, 9, 13, 0.15); color: #ff6b70; }
         .tabs { display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 12px; overflow-x: auto; }
         .tab-btn { background: none; border: none; color: var(--text-muted); font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: var(--radius-md); cursor: pointer; transition: all 0.2s; white-space: nowrap; }
         .tab-btn.active { background: var(--primary); color: #fff; }
@@ -754,7 +754,7 @@ foreach ($allKeys as $k) {
         .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
         .badge-active { background: rgba(16, 185, 129, 0.15); color: #34d399; }
         .badge-blocked { background: rgba(239, 68, 68, 0.15); color: #f87171; }
-        .badge-vip { background: rgba(147, 51, 234, 0.2); color: #c084fc; }
+        .badge-vip { background: rgba(200, 16, 24, 0.22); color: #ff7a7f; }
         .badge-member { background: rgba(148, 163, 184, 0.15); color: #cbd5e1; }
         .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 16px; }
         .form-group { margin-bottom: 14px; }
@@ -763,14 +763,14 @@ foreach ($allKeys as $k) {
         .form-input:focus, .form-select:focus { border-color: var(--border-focus); }
         .btn { padding: 8px 14px; border-radius: var(--radius-md); font-size: 12.5px; font-weight: 600; cursor: pointer; border: none; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; text-decoration: none; }
         .btn-primary { background: var(--primary); color: #fff; }
-        .btn-primary:hover { background: #a855f7; }
+        .btn-primary:hover { background: #eb1c24; }
         .btn-danger { background: rgba(239,68,68,0.2); color: #f87171; }
         .btn-danger:hover { background: #ef4444; color: #fff; }
         .btn-sm { padding: 5px 10px; font-size: 11.5px; }
         .alert { padding: 12px 16px; border-radius: var(--radius-md); margin-bottom: 20px; font-size: 13.5px; }
         .alert-success { background: rgba(16,185,129,0.15); border: 1px solid #10b981; color: #6ee7b7; }
         .alert-error { background: rgba(239,68,68,0.15); border: 1px solid #ef4444; color: #fca5a5; }
-        .code-box { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; background: var(--bg-input); padding: 5px 10px; border-radius: 6px; font-size: 12px; color: #22d3ee; white-space: nowrap; display: inline-block; user-select: all; letter-spacing: 0.5px; border: 1px solid rgba(34, 211, 238, 0.2); }
+        .code-box { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; background: var(--bg-input); padding: 5px 10px; border-radius: 6px; font-size: 12px; color: #ff6b70; white-space: nowrap; display: inline-block; user-select: all; letter-spacing: 0.5px; border: 1px solid rgba(250, 56, 62, 0.28); }
     </style>
 </head>
 <body>
@@ -779,10 +779,10 @@ foreach ($allKeys as $k) {
     <div class="login-wrap">
         <div class="login-box" style="text-align: center;">
             <div style="margin-bottom: 16px;">
-                <img src="assets/logo.png" alt="PHUCVN IPA DEV" style="width: 72px; height: 72px; border-radius: 50%; box-shadow: 0 0 25px rgba(168, 85, 247, 0.45); border: 2px solid rgba(168, 85, 247, 0.5);">
+                <img src="assets/logo.png" alt="TOBIAIM" style="width: 72px; height: 72px; border-radius: 50%; box-shadow: 0 0 28px rgba(250, 9, 13, 0.52); border: 2px solid rgba(250, 56, 62, 0.65);">
             </div>
-            <h2 style="font-size: 22px; font-weight: 800; margin-bottom: 4px; color: #fff; letter-spacing: 0.5px;">PHUCVN IPA DEV</h2>
-            <p style="font-size: 11px; font-weight: 700; color: #22d3ee; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 22px;">Cổng Quản Trị Server Key iOS</p>
+            <h2 style="font-size: 22px; font-weight: 800; margin-bottom: 4px; color: #fff; letter-spacing: 0.5px;">TOBIAIM</h2>
+            <p style="font-size: 11px; font-weight: 700; color: #fb464c; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 22px;">Cổng Quản Trị Server Key iOS</p>
 
             <?php if (!empty($error)): ?>
                 <div class="alert alert-error" style="text-align: left;"><?= htmlspecialchars($error) ?></div>
@@ -804,12 +804,12 @@ foreach ($allKeys as $k) {
                     <i class="fa-solid fa-right-to-bracket"></i> ĐĂNG NHẬP HỆ THỐNG
                 </button>
             </form>
-            <div style="margin-top: 14px; font-size: 11.5px; color: #94a3b8; background: rgba(6, 182, 212, 0.08); border: 1px solid rgba(6, 182, 212, 0.25); padding: 8px 10px; border-radius: 8px;">
-                <i class="fa-solid fa-laptop-code" style="color: #22d3ee;"></i> Bảo mật 1 Thiết Bị: Mỗi tài khoản chỉ được phép đăng nhập cố định trên 1 thiết bị (HWID).
+            <div style="margin-top: 14px; font-size: 11.5px; color: #c8a8ac; background: rgba(200, 16, 24, 0.10); border: 1px solid rgba(235, 28, 36, 0.28); padding: 8px 10px; border-radius: 8px;">
+                <i class="fa-solid fa-laptop-code" style="color: #fb464c;"></i> Bảo mật 1 Thiết Bị: Mỗi tài khoản chỉ được phép đăng nhập cố định trên 1 thiết bị (HWID).
             </div>
             <div style="text-align: center; margin-top: 18px; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 16px;">
-                <a href="https://20-10.store/admin.php?tab=keysTab" target="_blank" style="color: #22d3ee; text-decoration: none; font-size: 12.5px; font-weight: 600;">
-                    <i class="fa-solid fa-globe"></i> PHUCVN Server Key
+                <a href="https://20-10.store/admin.php?tab=keysTab" target="_blank" style="color: #fb464c; text-decoration: none; font-size: 12.5px; font-weight: 600;">
+                    <i class="fa-solid fa-globe"></i> TOBIAIM Server Key
                 </a>
             </div>
         </div>
@@ -819,7 +819,7 @@ foreach ($allKeys as $k) {
             function computeAdminDeviceFp() {
                 var lid = '';
                 try {
-                    lid = localStorage.getItem('phucvn_srv_local_id') || '';
+                    lid = localStorage.getItem('tobiaim_srv_local_id') || '';
                     if (!lid) {
                         if (window.crypto && window.crypto.getRandomValues) {
                             var buf = new Uint8Array(16);
@@ -828,7 +828,7 @@ foreach ($allKeys as $k) {
                         } else {
                             lid = String(Date.now()) + '-' + Math.random().toString(36).slice(2) + '-' + Math.random().toString(36).slice(2);
                         }
-                        localStorage.setItem('phucvn_srv_local_id', lid);
+                        localStorage.setItem('tobiaim_srv_local_id', lid);
                     }
                 } catch (e) {
                     lid = 'nolocal';
@@ -864,7 +864,7 @@ foreach ($allKeys as $k) {
                 <i class="fa-solid fa-user-shield" style="color: #34d399;"></i>
                 <strong style="color: #fff;"><?= htmlspecialchars($_SESSION['admin_current_user'] ?? $settings['admin_user']) ?></strong>
             </span>
-            <a href="https://20-10.store/admin.php?tab=keysTab" target="_blank" class="nav-btn"><i class="fa-solid fa-globe"></i> PHUCVN</a>
+            <a href="https://20-10.store/admin.php?tab=keysTab" target="_blank" class="nav-btn"><i class="fa-solid fa-globe"></i> TOBIAIM</a>
             <a href="admin.php?action=logout" class="nav-btn logout"><i class="fa-solid fa-power-off"></i> Đăng Xuất</a>
         </div>
     </nav>
@@ -930,7 +930,7 @@ foreach ($allKeys as $k) {
                     <div class="form-row">
                         <div>
                             <label class="form-label">Chọn Loại Thời Hạn</label>
-                            <select name="key_duration" class="form-select" style="font-weight: 700; color: #22d3ee;">
+                            <select name="key_duration" class="form-select" style="font-weight: 700; color: #fb464c;">
                                 <option value="1h">⚡ 1 Giờ (Dùng thử ngắn hạn)</option>
                                 <option value="1d">⭐ 1 Ngày (24 Giờ)</option>
                                 <option value="7d">🔥 7 Ngày (1 Tuần)</option>
@@ -969,15 +969,15 @@ foreach ($allKeys as $k) {
                 $allKeysText = implode("\n", $newlyCreatedKeys);
             ?>
                 <!-- BẢNG MÃ KEY VỪA TẠO & NÚT SAO CHÉP TẤT CẢ -->
-                <div id="newlyCreatedKeysCard" class="content-card" style="border: 2px solid #a855f7; box-shadow: 0 0 30px rgba(168, 85, 247, 0.4); background: linear-gradient(180deg, rgba(168, 85, 247, 0.16) 0%, var(--bg-surface) 100%); margin-bottom: 24px;">
-                    <div class="card-header" style="border-bottom: 1px solid rgba(168, 85, 247, 0.3); padding-bottom: 14px; margin-bottom: 16px;">
+                <div id="newlyCreatedKeysCard" class="content-card" style="border: 2px solid #eb1c24; box-shadow: 0 0 30px rgba(250, 9, 13, 0.38); background: linear-gradient(180deg, rgba(200, 16, 24, 0.18) 0%, var(--bg-surface) 100%); margin-bottom: 24px;">
+                    <div class="card-header" style="border-bottom: 1px solid rgba(235, 28, 36, 0.3); padding-bottom: 14px; margin-bottom: 16px;">
                         <div>
-                            <span class="card-title" style="color: #f3e8ff; font-size: 17px; font-weight: 800;">
+                            <span class="card-title" style="color: #ffe4e6; font-size: 17px; font-weight: 800;">
                                 <i class="fa-solid fa-circle-check" style="color: #34d399; font-size: 20px;"></i>
                                 Danh Sách <?= count($newlyCreatedKeys) ?> Mã Key Vừa Tạo Mới
                             </span>
                             <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 5px;">
-                                Thời hạn: <strong style="color: #38bdf8;"><?= htmlspecialchars($newlyCreatedMeta['duration'] ?? '') ?></strong> • 
+                                Thời hạn: <strong style="color: #fb464c;"><?= htmlspecialchars($newlyCreatedMeta['duration'] ?? '') ?></strong> • 
                                 Giới hạn: <strong style="color: #34d399;"><?= htmlspecialchars($newlyCreatedMeta['devices'] ?? '') ?></strong> • 
                                 Gói: <span class="badge badge-vip"><?= htmlspecialchars($newlyCreatedMeta['role'] ?? 'VIP') ?></span>
                             </div>
@@ -985,7 +985,7 @@ foreach ($allKeys as $k) {
 
                         <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
                             <!-- NÚT SAO CHÉP TẤT CẢ KEY VỪA TẠO -->
-                            <button type="button" class="btn btn-primary" id="copyAllKeysBtn" onclick="copyAllCreatedKeys()" style="background: linear-gradient(135deg, #9333ea, #06b6d4); font-weight: 700; padding: 9px 18px; font-size: 13.5px; box-shadow: 0 4px 15px rgba(147, 51, 234, 0.45); cursor: pointer;">
+                            <button type="button" class="btn btn-primary" id="copyAllKeysBtn" onclick="copyAllCreatedKeys()" style="background: linear-gradient(135deg, #c81018, #8b0d11); font-weight: 700; padding: 9px 18px; font-size: 13.5px; box-shadow: 0 4px 15px rgba(200, 16, 24, 0.45); cursor: pointer;">
                                 <i class="fa-solid fa-copy"></i> Sao Chép Tất Cả Key Vừa Tạo (<?= count($newlyCreatedKeys) ?>)
                             </button>
 
@@ -1003,7 +1003,7 @@ foreach ($allKeys as $k) {
                             </label>
                             <span style="font-size: 11px; color: var(--text-muted);"><?= count($newlyCreatedKeys) ?> dòng</span>
                         </div>
-                        <textarea id="allCreatedKeysTextarea" readonly style="width: 100%; height: <?= min(200, max(72, count($newlyCreatedKeys) * 26 + 22)) ?>px; background: rgba(0,0,0,0.45); border: 1px solid rgba(168, 85, 247, 0.3); border-radius: var(--radius-md); padding: 10px 14px; color: #22d3ee; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 13px; line-height: 1.6; resize: vertical; outline: none;" onclick="this.select();"><?= htmlspecialchars($allKeysText) ?></textarea>
+                        <textarea id="allCreatedKeysTextarea" readonly style="width: 100%; height: <?= min(200, max(72, count($newlyCreatedKeys) * 26 + 22)) ?>px; background: rgba(0,0,0,0.45); border: 1px solid rgba(235, 28, 36, 0.35); border-radius: var(--radius-md); padding: 10px 14px; color: #ff7a7f; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 13px; line-height: 1.6; resize: vertical; outline: none;" onclick="this.select();"><?= htmlspecialchars($allKeysText) ?></textarea>
                     </div>
 
                     <!-- Bảng chi tiết từng key vừa tạo -->
@@ -1024,9 +1024,9 @@ foreach ($allKeys as $k) {
                                     <tr>
                                         <td style="color: var(--text-muted); font-size: 12px; font-weight: 700;">#<?= $i + 1 ?></td>
                                         <td>
-                                            <strong class="code-box" style="font-size: 13px; border-color: rgba(168, 85, 247, 0.45); color: #f3e8ff; background: rgba(147, 51, 234, 0.2);"><?= htmlspecialchars($nKey) ?></strong>
+                                            <strong class="code-box" style="font-size: 13px; border-color: rgba(235, 28, 36, 0.45); color: #ffe4e6; background: rgba(200, 16, 24, 0.22);"><?= htmlspecialchars($nKey) ?></strong>
                                         </td>
-                                        <td><strong style="color: #38bdf8;"><?= htmlspecialchars($newlyCreatedMeta['duration'] ?? '') ?></strong></td>
+                                        <td><strong style="color: #fb464c;"><?= htmlspecialchars($newlyCreatedMeta['duration'] ?? '') ?></strong></td>
                                         <td><span style="color: #34d399; font-weight: 700;"><?= htmlspecialchars($newlyCreatedMeta['devices'] ?? '') ?></span></td>
                                         <td><span class="badge badge-vip"><?= htmlspecialchars($newlyCreatedMeta['role'] ?? 'VIP') ?></span></td>
                                         <td style="text-align: right;">
@@ -1150,13 +1150,13 @@ foreach ($allKeys as $k) {
                                     <td><span class="badge badge-vip"><?= strtoupper($k['role'] ?? 'VIP') ?></span></td>
                                     <td>
                                         <?php if ($maxDev === 0): ?>
-                                            <span class="badge" style="background: rgba(168,85,247,0.2); color:#c084fc;">
+                                            <span class="badge" style="background: rgba(200,16,24,0.22); color:#ff7a7f;">
                                                 <i class="fa-solid fa-infinity"></i> Vô hạn (<?= $devCount ?> máy)
                                             </span>
                                         <?php elseif ($devCount === 0): ?>
                                             <span class="badge badge-active"><i class="fa-solid fa-sparkles"></i> Chưa dùng (0/<?= $maxDev ?>)</span>
                                         <?php elseif ($devCount < $maxDev): ?>
-                                            <span class="badge" style="background: rgba(6,182,212,0.15); color:#22d3ee;">
+                                            <span class="badge" style="background: rgba(250,70,76,0.16); color:#ff8084;">
                                                 <i class="fa-solid fa-mobile-screen"></i> Đang dùng (<?= $devCount ?>/<?= $maxDev ?>)
                                             </span>
                                         <?php else: ?>
@@ -1604,7 +1604,7 @@ foreach ($allKeys as $k) {
                         </div>
                         <div>
                             <label class="form-label">Thời hạn sử dụng</label>
-                            <select name="duration" class="form-select" style="color: #22d3ee; font-weight: 700;">
+                            <select name="duration" class="form-select" style="color: #fb464c; font-weight: 700;">
                                 <option value="1h">1 Giờ</option>
                                 <option value="1d">1 Ngày</option>
                                 <option value="7d">7 Ngày</option>
@@ -1625,8 +1625,8 @@ foreach ($allKeys as $k) {
                         <button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-search"></i> Tìm</button>
                     </form>
                 </div>
-                <div style="font-size: 12px; color: #94a3b8; margin-bottom: 14px; background: rgba(6, 182, 212, 0.08); border: 1px solid rgba(6, 182, 212, 0.2); border-radius: 8px; padding: 9px 12px;">
-                    <i class="fa-solid fa-shield-halved" style="color: #22d3ee;"></i> <strong>Chế độ 1 Tài Khoản = 1 Thiết Bị:</strong> Khi tài khoản đăng nhập lần đầu sẽ tự động khóa chặt vào HWID thiết bị đó. Mọi máy khác đăng nhập cùng tài khoản sẽ bị chặn ngay lập tức cho đến khi bạn bấm nút <strong>Reset HWID</strong> (<i class="fa-solid fa-arrows-rotate"></i>).
+                <div style="font-size: 12px; color: #c8a8ac; margin-bottom: 14px; background: rgba(200, 16, 24, 0.10); border: 1px solid rgba(235, 28, 36, 0.25); border-radius: 8px; padding: 9px 12px;">
+                    <i class="fa-solid fa-shield-halved" style="color: #fb464c;"></i> <strong>Chế độ 1 Tài Khoản = 1 Thiết Bị:</strong> Khi tài khoản đăng nhập lần đầu sẽ tự động khóa chặt vào HWID thiết bị đó. Mọi máy khác đăng nhập cùng tài khoản sẽ bị chặn ngay lập tức cho đến khi bạn bấm nút <strong>Reset HWID</strong> (<i class="fa-solid fa-arrows-rotate"></i>).
                 </div>
 
                 <div class="table-responsive">
@@ -1748,7 +1748,7 @@ foreach ($allKeys as $k) {
                                                 <?= csrfField() ?>
                                                 <input type="hidden" name="action" value="reset_hwid">
                                                 <input type="hidden" name="username" value="<?= htmlspecialchars($u['username']) ?>">
-                                                <button type="submit" class="btn btn-sm" style="background: rgba(6,182,212,0.15); color: #22d3ee;" title="Reset HWID (cho phép đổi sang 1 máy mới)">
+                                                <button type="submit" class="btn btn-sm" style="background: rgba(235,28,36,0.16); color: #ff7a7f;" title="Reset HWID (cho phép đổi sang 1 máy mới)">
                                                     <i class="fa-solid fa-arrows-rotate"></i>
                                                 </button>
                                             </form>
@@ -1847,7 +1847,7 @@ foreach ($allKeys as $k) {
                     <form method="POST" style="display:inline;" onsubmit="return confirm('Xóa liên kết HWID của Master Admin gốc?');">
                         <?= csrfField() ?>
                         <input type="hidden" name="action" value="reset_master_hwid">
-                        <button type="submit" class="btn btn-sm" style="background: rgba(6,182,212,0.15); color: #22d3ee;"><i class="fa-solid fa-arrows-rotate"></i> Reset HWID Master</button>
+                        <button type="submit" class="btn btn-sm" style="background: rgba(235,28,36,0.16); color: #ff7a7f;"><i class="fa-solid fa-arrows-rotate"></i> Reset HWID Master</button>
                     </form>
                 </div>
                 <?php endif; ?>
@@ -1995,7 +1995,7 @@ foreach ($allKeys as $k) {
             btn.style.background = '#059669';
             setTimeout(function() {
                 btn.innerHTML = origHtml;
-                btn.style.background = 'linear-gradient(135deg, #9333ea, #06b6d4)';
+                btn.style.background = 'linear-gradient(135deg, #c81018, #8b0d11)';
             }, 2500);
         }
 

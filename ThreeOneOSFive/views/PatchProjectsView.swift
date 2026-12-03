@@ -1616,14 +1616,14 @@ private struct PatchActivityView: UIViewControllerRepresentable {
 class ProxyManager: ObservableObject {
     static let shared = ProxyManager()
 
-    private let enabledKey = "PHUCVN_PROXY_ENABLED"
-    private let hostKey = "PHUCVN_PROXY_HOST"
-    private let portKey = "PHUCVN_PROXY_PORT"
-    private let typeKey = "PHUCVN_PROXY_TYPE"
-    private let userKey = "PHUCVN_PROXY_USERNAME"
-    private let passKey = "PHUCVN_PROXY_PASSWORD"
-    private let bypassAntiCheatKey = "PHUCVN_PROXY_BYPASS_AC"
-    private let optimizePingKey = "PHUCVN_PROXY_OPTIMIZE_PING"
+    private let enabledKey = "TOBIAIM_PROXY_ENABLED"
+    private let hostKey = "TOBIAIM_PROXY_HOST"
+    private let portKey = "TOBIAIM_PROXY_PORT"
+    private let typeKey = "TOBIAIM_PROXY_TYPE"
+    private let userKey = "TOBIAIM_PROXY_USERNAME"
+    private let passKey = "TOBIAIM_PROXY_PASSWORD"
+    private let bypassAntiCheatKey = "TOBIAIM_PROXY_BYPASS_AC"
+    private let optimizePingKey = "TOBIAIM_PROXY_OPTIMIZE_PING"
 
     @Published var isEnabled: Bool {
         didSet { UserDefaults.standard.set(isEnabled, forKey: enabledKey) }
@@ -1651,14 +1651,14 @@ class ProxyManager: ObservableObject {
     }
 
     init() {
-        self.isEnabled = UserDefaults.standard.bool(forKey: "PHUCVN_PROXY_ENABLED")
-        self.host = UserDefaults.standard.string(forKey: "PHUCVN_PROXY_HOST") ?? ""
-        self.port = UserDefaults.standard.string(forKey: "PHUCVN_PROXY_PORT") ?? "8080"
-        self.proxyType = UserDefaults.standard.string(forKey: "PHUCVN_PROXY_TYPE") ?? "HTTP"
-        self.username = UserDefaults.standard.string(forKey: "PHUCVN_PROXY_USERNAME") ?? ""
-        self.password = UserDefaults.standard.string(forKey: "PHUCVN_PROXY_PASSWORD") ?? ""
-        self.bypassAntiCheat = UserDefaults.standard.object(forKey: "PHUCVN_PROXY_BYPASS_AC") as? Bool ?? true
-        self.optimizePing = UserDefaults.standard.object(forKey: "PHUCVN_PROXY_OPTIMIZE_PING") as? Bool ?? true
+        self.isEnabled = UserDefaults.standard.bool(forKey: "TOBIAIM_PROXY_ENABLED")
+        self.host = UserDefaults.standard.string(forKey: "TOBIAIM_PROXY_HOST") ?? ""
+        self.port = UserDefaults.standard.string(forKey: "TOBIAIM_PROXY_PORT") ?? "8080"
+        self.proxyType = UserDefaults.standard.string(forKey: "TOBIAIM_PROXY_TYPE") ?? "HTTP"
+        self.username = UserDefaults.standard.string(forKey: "TOBIAIM_PROXY_USERNAME") ?? ""
+        self.password = UserDefaults.standard.string(forKey: "TOBIAIM_PROXY_PASSWORD") ?? ""
+        self.bypassAntiCheat = UserDefaults.standard.object(forKey: "TOBIAIM_PROXY_BYPASS_AC") as? Bool ?? true
+        self.optimizePing = UserDefaults.standard.object(forKey: "TOBIAIM_PROXY_OPTIMIZE_PING") as? Bool ?? true
     }
 
     func testConnection(completion: @escaping (Bool, String) -> Void) {
@@ -1937,7 +1937,7 @@ struct ProxyManagerView: View {
                     Text("LƯU & KÍCH HOẠT PROXY")
                 }
                 .font(.system(size: 13, weight: .bold, design: .rounded))
-                .compatForegroundStyle(Color.black)
+                .compatForegroundStyle(Color.white)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 13)
                 .compatBackground(AppTheme.accent, in: RoundedRectangle(cornerRadius: 12))
@@ -2148,7 +2148,7 @@ struct ProxyModPreset: Identifiable {
             id: UUID(uuidString: "16A78656-EE0A-41F9-B0FA-5F9F44973BBE") ?? UUID(),
             category: .chams,
             name: "ANTENA",
-            fileName: "Antena_PhucVN_FFVN.3105",
+            fileName: "Antena_TOBIAIM_FFVN.3105",
             iconName: "antenna.radiowaves.left.and.right",
             subtitle: "Antena định vị vị trí người chơi • Free Fire",
             detailDescription: "Hiển thị cột Antena định vị vị trí đối thủ từ khoảng cách xa trên bản đồ Free Fire."
@@ -2157,7 +2157,7 @@ struct ProxyModPreset: Identifiable {
             id: UUID(uuidString: "DFC0AF84-76EF-49AF-9945-E8307FAE5C2B") ?? UUID(),
             category: .aim,
             name: "DRAG 85%",
-            fileName: "AimDrag_85_PhucVN_FFVN.3105",
+            fileName: "AimDrag_85_TOBIAIM_FFVN.3105",
             iconName: "scope",
             subtitle: "Hỗ trợ kéo tâm Aim Drag 85% • Free Fire",
             detailDescription: "Tối ưu hóa độ nhạy và hỗ trợ thao tác kéo tâm chuẩn xác 85% khi giao tranh trong Free Fire."
@@ -2166,7 +2166,7 @@ struct ProxyModPreset: Identifiable {
             id: UUID(uuidString: "B8192D12-7013-4420-8073-794D00FB4200") ?? UUID(),
             category: .chams,
             name: "CHAMS",
-            fileName: "DinhVi_Chams_PhucVN_FFVN.3105",
+            fileName: "DinhVi_Chams_TOBIAIM_FFVN.3105",
             iconName: "eye.fill",
             subtitle: "Định vị Chams xuyên vật thể • Free Fire",
             detailDescription: "Làm nổi bật màu sắc mô hình nhân vật đối thủ xuyên qua các chướng ngại vật trong Free Fire."
@@ -2175,7 +2175,7 @@ struct ProxyModPreset: Identifiable {
             id: UUID(uuidString: "855F300E-A213-45B6-8A14-D1EFA8D0F7AE") ?? UUID(),
             category: .chams,
             name: "DINHVI SUNG KEO",
-            fileName: "DinhVi_Sung_PhucVN_FFVN.3105",
+            fileName: "DinhVi_Sung_TOBIAIM_FFVN.3105",
             iconName: "cross.circle.fill",
             subtitle: "Định vị súng và bom keo • Free Fire",
             detailDescription: "Hiển thị vị trí trang bị vũ khí, súng và bom keo trên bản đồ Free Fire."
@@ -2184,7 +2184,7 @@ struct ProxyModPreset: Identifiable {
             id: UUID(uuidString: "C0CA95DF-CD18-4F4A-A3CD-56DA11324716") ?? UUID(),
             category: .aim,
             name: "AIM NECK",
-            fileName: "Aim_Neck_PhucVN_FFVN.3105",
+            fileName: "Aim_Neck_TOBIAIM_FFVN.3105",
             iconName: "person.crop.circle.badge.checkmark",
             subtitle: "Hỗ trợ ghim tâm Aim Neck • Free Fire",
             detailDescription: "Tối ưu hóa độ nhạy và hỗ trợ ghim tâm vào vùng cổ đối thủ khi giao tranh trong Free Fire."
@@ -2193,7 +2193,7 @@ struct ProxyModPreset: Identifiable {
             id: UUID(uuidString: "5A53E415-D850-4722-ADF3-1FAE7E73F9AB") ?? UUID(),
             category: .aim,
             name: "AIM NECK ANTENA",
-            fileName: "AimNeck_Antena_PhucVN_FFVN.3105",
+            fileName: "AimNeck_Antena_TOBIAIM_FFVN.3105",
             iconName: "antenna.radiowaves.left.and.right",
             subtitle: "Hỗ trợ ghim tâm Aim Neck & Antena • Free Fire",
             detailDescription: "Kết hợp ghim tâm vùng cổ (Aim Neck) và cột Antena định vị vị trí đối thủ tầm xa trong Free Fire."
@@ -2202,7 +2202,7 @@ struct ProxyModPreset: Identifiable {
             id: UUID(uuidString: "233DAE36-3734-4E2B-8C66-C491B540B4B5") ?? UUID(),
             category: .aim,
             name: "AIM DRAG ANTENA",
-            fileName: "AimDrag_85_Antena_PhucVN_FFVN.3105",
+            fileName: "AimDrag_85_Antena_TOBIAIM_FFVN.3105",
             iconName: "scope",
             subtitle: "Hỗ trợ kéo tâm Aim Drag 85% & Antena • Free Fire",
             detailDescription: "Kết hợp trợ lực kéo tâm 85% (Aim Drag) và cột Antena định vị đối thủ tầm xa trong Free Fire."
@@ -2220,7 +2220,7 @@ struct ProxyModPreset: Identifiable {
             id: UUID(uuidString: "BF164A61-4897-4459-B7B7-4FC3F1182539") ?? UUID(),
             category: .aim,
             name: "AIM HEAD",
-            fileName: "Aim_Head_PhucVN_FFVN (1).3105",
+            fileName: "Aim_Head_TOBIAIM_FFVN (1).3105",
             iconName: "scope",
             subtitle: "Hỗ trợ ghim tâm Aim Head • Free Fire",
             detailDescription: "Tối ưu hóa độ nhạy và hỗ trợ ghim tâm chuẩn xác vùng đầu (Aim Head) trong Free Fire."
@@ -2229,7 +2229,7 @@ struct ProxyModPreset: Identifiable {
             id: UUID(uuidString: "96A023B2-24D8-4933-B143-87BBC0E3B42C") ?? UUID(),
             category: .aim,
             name: "CÂN CHECK R8",
-            fileName: "Can_Check_R8_PhucVN_FFVN.3105",
+            fileName: "Can_Check_R8_TOBIAIM_FFVN.3105",
             iconName: "scope",
             subtitle: "Hỗ trợ kéo tâm Cân Check R8 • Free Fire",
             detailDescription: "Tối ưu hóa độ nhạy và hỗ trợ ghim tâm cân đối chuẩn R8 khi giao tranh trong Free Fire."
@@ -2238,7 +2238,7 @@ struct ProxyModPreset: Identifiable {
             id: UUID(uuidString: "7EEDB6F5-3FE1-458C-B3A1-E39D72815AAA") ?? UUID(),
             category: .modskin,
             name: "MODSKIN 1",
-            fileName: "MODSKIN FFVN PHUCVN (1).3105",
+            fileName: "MODSKIN FFVN TOBIAIM (1).3105",
             iconName: "sparkles",
             subtitle: "Đấu sĩ huyền thoại • Free Fire",
             detailDescription: "Gói Mod Skin Alok Free Fire VN • Set Đấu sĩ huyền thoại phối Lãng khách tím & Chiến thần dung nham.",
@@ -2258,7 +2258,7 @@ struct ProxyModPreset: Identifiable {
             id: UUID(uuidString: "4070AFA4-A4D2-4758-A7E6-6818FDCD0397") ?? UUID(),
             category: .modskin,
             name: "MODSKIN 2",
-            fileName: "MODSKIN FFVN PHUCVN (2).3105",
+            fileName: "MODSKIN FFVN TOBIAIM (2).3105",
             iconName: "sparkles",
             subtitle: "Cổ rùa đen • Free Fire",
             detailDescription: "Gói Mod Skin Alok Free Fire VN • Set Cổ rùa đen phối Lãng khách tím & Băng cướp đêm.",
@@ -2278,7 +2278,7 @@ struct ProxyModPreset: Identifiable {
             id: UUID(uuidString: "20FF58CB-D69C-4714-AAC9-23AC249D5A30") ?? UUID(),
             category: .modskin,
             name: "MODSKIN 3",
-            fileName: "MODSKIN FFVN PHUCVN (3).3105",
+            fileName: "MODSKIN FFVN TOBIAIM (3).3105",
             iconName: "sparkles",
             subtitle: "Đá bóng Đức • Free Fire",
             detailDescription: "Gói Mod Skin Alok Free Fire VN • Set Đá bóng Đức phối Thám hiểm hồng thiên & Bông gấu đỏ.",
@@ -2298,7 +2298,7 @@ struct ProxyModPreset: Identifiable {
             id: UUID(uuidString: "7E0CDA42-4019-4958-A15C-24DCE1751464") ?? UUID(),
             category: .modskin,
             name: "MODSKIN 4",
-            fileName: "MODSKIN FFVN PHUCVN (4).3105",
+            fileName: "MODSKIN FFVN TOBIAIM (4).3105",
             iconName: "sparkles",
             subtitle: "Da biker • Free Fire",
             detailDescription: "Gói Mod Skin Alok Free Fire VN • Set Da biker phối Chiến binh thỏ, Dép heo ú & Mặt nạ Chiến thần.",
@@ -2318,7 +2318,7 @@ struct ProxyModPreset: Identifiable {
             id: UUID(uuidString: "83E9E9A7-67AC-4D87-823D-3778D897551E") ?? UUID(),
             category: .modskin,
             name: "MODSKIN 5",
-            fileName: "MODSKIN FFVN PHUCVN (5).3105",
+            fileName: "MODSKIN FFVN TOBIAIM (5).3105",
             iconName: "sparkles",
             subtitle: "Thích khách kim long • Free Fire",
             detailDescription: "Gói Mod Skin Alok Free Fire VN • Set Thích khách kim long phối Lãng khách tím & Băng cướp đêm.",
@@ -2338,7 +2338,7 @@ struct ProxyModPreset: Identifiable {
             id: UUID(uuidString: "0A71E198-1556-44DE-8BAD-BA75E8BCEE26") ?? UUID(),
             category: .modskin,
             name: "MODSKIN 6",
-            fileName: "ModSkin_Alok_FFVN_PhucVN (8).3105",
+            fileName: "ModSkin_Alok_FFVN_TOBIAIM (8).3105",
             iconName: "sparkles",
             subtitle: "Quái nhân hư không Đen • Alok",
             detailDescription: "Gói Mod Skin Alok Free Fire VN • Set Quái nhân hư không Black phối Sứ giả ác ma & hiệu ứng Gia nhập chinh phục.",
@@ -2358,7 +2358,7 @@ struct ProxyModPreset: Identifiable {
             id: UUID(uuidString: "2C3DD07B-C506-41C5-9F61-7FEB5C7ECE0F") ?? UUID(),
             category: .modskin,
             name: "MODSKIN 7",
-            fileName: "ModSkin_Alok_FFVN_PhucVN (9).3105",
+            fileName: "ModSkin_Alok_FFVN_TOBIAIM (9).3105",
             iconName: "sparkles",
             subtitle: "Quái nhân hư không Xanh • Alok",
             detailDescription: "Gói Mod Skin Alok Free Fire VN • Set Quái nhân hư không Blue phối Sứ giả ác ma & hiệu ứng Gia nhập chinh phục.",
@@ -2378,7 +2378,7 @@ struct ProxyModPreset: Identifiable {
             id: UUID(uuidString: "7E064670-4867-4633-984C-BDFA2ECB0638") ?? UUID(),
             category: .modskin,
             name: "MODSKIN 8",
-            fileName: "ModSkin_Alok_FFVN_PhucVN (10).3105",
+            fileName: "ModSkin_Alok_FFVN_TOBIAIM (10).3105",
             iconName: "sparkles",
             subtitle: "Quái nhân hư không Trắng • Alok",
             detailDescription: "Gói Mod Skin Alok Free Fire VN • Set Quái nhân hư không White phối Sứ giả ác ma & hiệu ứng Gia nhập chinh phục.",
@@ -2398,7 +2398,7 @@ struct ProxyModPreset: Identifiable {
             id: UUID(uuidString: "F3D16303-DBF6-4C45-8CA2-8FCEB25C5F2E") ?? UUID(),
             category: .modskin,
             name: "MODSKIN 9",
-            fileName: "ModSkin_Alok_FFVN_PhucVN (11).3105",
+            fileName: "ModSkin_Alok_FFVN_TOBIAIM (11).3105",
             iconName: "sparkles",
             subtitle: "Quái nhân hư không • Alok",
             detailDescription: "Gói Mod Skin Alok Free Fire VN • Set Quái nhân hư không nguyên bản phối Sứ giả ác ma & Gia nhập chinh phục.",
@@ -2418,7 +2418,7 @@ struct ProxyModPreset: Identifiable {
             id: UUID(uuidString: "EA4C94C3-5138-43B9-BC0C-1224E51932AB") ?? UUID(),
             category: .modskin,
             name: "MODSKIN 10",
-            fileName: "ModSkin_Alok_FFVN_PhucVN (12).3105",
+            fileName: "ModSkin_Alok_FFVN_TOBIAIM (12).3105",
             iconName: "sparkles",
             subtitle: "Đá bóng Anh • Ác nhân bọ cạp",
             detailDescription: "Gói Mod Skin Alok Free Fire VN • Set Đá bóng Anh & Đồng phục Anh phối Lãng khách tím, kèm hành động Ác nhân bọ cạp.",
@@ -2438,7 +2438,7 @@ struct ProxyModPreset: Identifiable {
             id: UUID(uuidString: "D56CDD0E-4977-4A76-9123-9BF615D6FF00") ?? UUID(),
             category: .modskin,
             name: "MODSKIN 11",
-            fileName: "ModSkin_Alok_FFVN_PhucVN (13).3105",
+            fileName: "ModSkin_Alok_FFVN_TOBIAIM (13).3105",
             iconName: "sparkles",
             subtitle: "Đá bóng Peru • Triệu hồi cuồng long",
             detailDescription: "Gói Mod Skin Alok Free Fire VN • Set Đá bóng Peru phối Đồng phục Anh & hành động Triệu hồi cuồng long.",
@@ -2458,7 +2458,7 @@ struct ProxyModPreset: Identifiable {
             id: UUID(uuidString: "DE2D6B30-FF31-408C-A4ED-8291292880D1") ?? UUID(),
             category: .modskin,
             name: "MODSKIN 12",
-            fileName: "ModSkin_Alok_FFVN_PhucVN (14).3105",
+            fileName: "ModSkin_Alok_FFVN_TOBIAIM (14).3105",
             iconName: "sparkles",
             subtitle: "Ngủ thánh phồng • Angelic Neon",
             detailDescription: "Gói Mod Skin Alok Free Fire VN • Set Ngủ thánh phồng phối quần Angelic Neon & Triệu hồi cuồng long.",
@@ -2478,7 +2478,7 @@ struct ProxyModPreset: Identifiable {
             id: UUID(uuidString: "925050B3-F553-4FF4-B873-14714C818F23") ?? UUID(),
             category: .modskin,
             name: "MODSKIN 13",
-            fileName: "ModSkin_Alok_FFVN_PhucVN (15).3105",
+            fileName: "ModSkin_Alok_FFVN_TOBIAIM (15).3105",
             iconName: "sparkles",
             subtitle: "Thủ lĩnh binh đoàn • Booyah phong cách",
             detailDescription: "Gói Mod Skin Alok Free Fire VN • Set Thủ lĩnh binh đoàn phối Băng cướp đêm & Booyah phong cách.",
@@ -2498,7 +2498,7 @@ struct ProxyModPreset: Identifiable {
             id: UUID(uuidString: "C406BBD2-CCE4-41A7-BECA-B30E2D2FF4EF") ?? UUID(),
             category: .modskin,
             name: "MODSKIN 14",
-            fileName: "ModSkin_Alok_FFVN_PhucVN (16).3105",
+            fileName: "ModSkin_Alok_FFVN_TOBIAIM (16).3105",
             iconName: "sparkles",
             subtitle: "Người nhện Full Set • Alok",
             detailDescription: "Gói Mod Skin Alok Free Fire VN • Bộ giáp Người nhện nguyên bộ kèm hành động Vô lượng thời không.",
@@ -2518,7 +2518,7 @@ struct ProxyModPreset: Identifiable {
             id: UUID(uuidString: "91809AB9-2E8D-410C-877F-97F4CCC45CA4") ?? UUID(),
             category: .modskin,
             name: "MODSKIN 15",
-            fileName: "ModSkin_Alok_FFVN_PhucVN (17).3105",
+            fileName: "ModSkin_Alok_FFVN_TOBIAIM (17).3105",
             iconName: "sparkles",
             subtitle: "Captain America Full Set • Alok",
             detailDescription: "Gói Mod Skin Alok Free Fire VN • Bộ giáp Captain America nguyên bộ kèm hành động Vô lượng thời không.",
@@ -2538,7 +2538,7 @@ struct ProxyModPreset: Identifiable {
             id: UUID(uuidString: "904F273C-EE41-4D64-9DE8-1529C169C793") ?? UUID(),
             category: .modskin,
             name: "MODSKIN 16",
-            fileName: "ModSkin_Alok_FFVN_PhucVN (18).3105",
+            fileName: "ModSkin_Alok_FFVN_TOBIAIM (18).3105",
             iconName: "sparkles",
             subtitle: "Mordecai Full Set • Alok",
             detailDescription: "Gói Mod Skin Alok Free Fire VN • Bộ nhân vật Mordecai nguyên bộ kèm hành động Vô lượng thời không.",
@@ -2558,7 +2558,7 @@ struct ProxyModPreset: Identifiable {
             id: UUID(uuidString: "C9B1F6A4-8CF3-4953-BE76-417B3B67F14C") ?? UUID(),
             category: .modskin,
             name: "MODSKIN 17",
-            fileName: "ModSkin_Alok_FFVN_PhucVN (19).3105",
+            fileName: "ModSkin_Alok_FFVN_TOBIAIM (19).3105",
             iconName: "sparkles",
             subtitle: "Bushido cao cấp Full Set • Alok",
             detailDescription: "Gói Mod Skin Alok Free Fire VN • Trọn bộ Bushido cao cấp phối Lãng khách tím & Vô lượng thời không.",
@@ -3022,7 +3022,7 @@ private struct ProxyModOutfitPreviewCard: View {
                     RadialGradient(
                         colors: [
                             accent.opacity(0.24),
-                            Color(red: 0.14, green: 0.18, blue: 0.28).opacity(0.20),
+                            AppTheme.accentDeep.opacity(0.28),
                             Color.clear
                         ],
                         center: .center,
@@ -3129,7 +3129,7 @@ private struct ProxyModOutfitFullscreenSheet: View {
                 DevUIStyle.canvas.ignoresSafeArea()
                 RadialGradient(
                     colors: [
-                        Color(red: 0.18, green: 0.24, blue: 0.36).opacity(0.35),
+                        AppTheme.accentDeep.opacity(0.45),
                         Color.clear
                     ],
                     center: .center,
