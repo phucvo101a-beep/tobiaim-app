@@ -455,7 +455,7 @@ if ($isLoggedIn && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action
     // 8. Cập nhật Cài đặt hệ thống
     elseif ($act === 'update_settings') {
         $settings['app_name'] = trim($_POST['app_name'] ?? 'TOBIAIM');
-        $settings['admin_user'] = trim($_POST['admin_user'] ?? 'tobiaim_admin');
+        $settings['admin_user'] = trim($_POST['admin_user'] ?? 'phucvn');
         if (!empty($_POST['admin_pass'])) {
             $settings['admin_pass_hash'] = hashUserPassword(trim($_POST['admin_pass']));
         }

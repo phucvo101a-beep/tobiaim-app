@@ -1,7 +1,7 @@
 {
   "app_name": "TOBIAIM",
-  "admin_user": "tobiaim_admin",
-  "admin_pass_hash": "",
+  "admin_user": "phucvn",
+  "admin_pass_hash": "$2y$10$fB8LbOmkeAYML2QYHq2Q6emB3YIAvNI5fqOR6UVAJ9qNraEzXUoze",
   "allow_register": false,
   "require_key": true,
   "auto_activate": true,

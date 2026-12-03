@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "id": "1733200000101",
+    "username": "phucvn",
+    "password": "$2y$10$fB8LbOmkeAYML2QYHq2Q6emB3YIAvNI5fqOR6UVAJ9qNraEzXUoze",
+    "role": "admin",
+    "hwid": "",
+    "device_fp_hash": "",
+    "device_label": "",
+    "active_session_token": "",
+    "active_ua_hash": "",
+    "is_active": true,
+    "expiry_date": "permanent",
+    "created_at": "2026-12-03 13:38:00",
+    "api_key": "",
+    "last_login": null,
+    "last_ip": "",
+    "is_hwid_blocked": false
+  }
+]

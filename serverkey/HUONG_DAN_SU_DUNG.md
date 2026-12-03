@@ -66,8 +66,8 @@ Hệ thống hiện đã hỗ trợ đầy đủ quản lý đa thiết bị:
 
 ### Bước 3: Đăng nhập Quản Trị Admin
 - Link: `https://domain-cua-ban.com/admin.php` (hoặc `https://domain-cua-ban.com/serverkey/admin.php`)
-- Tài khoản quản trị mặc định: `tobiaim_admin`
-- Mật khẩu quản trị mặc định: `1231234aZ@1`
+- Tài khoản quản trị mặc định: `phucvn`
+- Mật khẩu quản trị mặc định: `phucvn`
 
 ### Bước 4: Kiểm tra và Nhập Link Server trên App iOS
 1. Mở ứng dụng iOS. Ở màn hình nhập Key, nhấn nút **"Máy chủ"** góc trên.
